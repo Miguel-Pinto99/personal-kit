@@ -4,11 +4,11 @@ After the applications are installed. Almost everything here is done by Miguel. 
 
 ## 1. Sign in, in this order
 
-1. **Bitwarden**: the other passwords are there.
-2. **Apple ID** (Mac) or **Microsoft account** (Windows).
-3. **Google**, personal account: Google Drive, Chrome, Gmail.
-4. **Claude**, personal account. Then **GitHub** (Mac: step 3 of the guide; Windows: done by `setup.ps1`).
-5. **Spotify, WhatsApp, Docker, ChatGPT, Logitech**, and JetBrains if there is a license.
+1. Bitwarden: the other passwords are there.
+2. Apple ID (Mac) or Microsoft account (Windows).
+3. Google, personal account: Google Drive, Chrome, Gmail.
+4. Claude, personal account. Then GitHub (Mac: step 3 of the guide; Windows: done by `setup.ps1`).
+5. Spotify, WhatsApp, Docker, ChatGPT, Logitech, and JetBrains if there is a license.
 
 ## 2. Google Drive
 

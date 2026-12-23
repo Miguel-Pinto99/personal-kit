@@ -1,11 +1,8 @@
 # personal-kit
 
-My computer setup and Claude Code skills, for Windows and Mac.
+My computer setup and [Claude Code skills](skills), for Windows and Mac. The setup uses [PowerShell](setup/windows/WINDOWS.md) on Windows and [Zsh](setup/mac/MAC.md) on the Mac.
 
 [![CI](https://github.com/dr-pintas/personal-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/dr-pintas/personal-kit/actions/workflows/ci.yml)
-[![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?logo=gnometerminal&logoColor=white)](setup/windows/WINDOWS.md)
-[![Zsh](https://img.shields.io/badge/Zsh-F15A24?logo=zsh&logoColor=white)](setup/mac/MAC.md)
-[![Claude Code](https://img.shields.io/badge/Claude_Code-skills-D97757?logo=claude&logoColor=white)](skills)
 
 ## Quick start
 
