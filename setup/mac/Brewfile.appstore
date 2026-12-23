@@ -1,0 +1,7 @@
+# Run after signing in to the App Store.
+# The App Store Bitwarden is the one that brings the Safari extension.
+brew "mas"
+mas "Bitwarden", id: 1352778147
+mas "Amphetamine", id: 937984704
+mas "AdBlock", id: 1402042596
+mas "Shazam", id: 897118787

@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Shell scripts
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq zsh > /dev/null
+          bash -n install.sh .github/scripts/test-install.sh
+          shellcheck install.sh .github/scripts/test-install.sh
+          zsh -n setup/mac/zshrc
+          zsh -n setup/mac/p10k.zsh
+
+      - name: PowerShell scripts
+        shell: pwsh
+        run: |
+          $found = Invoke-ScriptAnalyzer -Path . -Recurse -Settings ./.github/PSScriptAnalyzerSettings.psd1
+          $found | Format-Table ScriptName, Line, RuleName, Message -Wrap
+          if ($found) { exit 1 }
+
+      - name: Data files, skills, links and commit guard
+        run: python3 .github/scripts/validate.py
+
+      - name: Skill links (Mac and Linux)
+        run: bash .github/scripts/test-install.sh
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      # These run in Windows PowerShell 5.1 on a new computer, before PowerShell 7 exists.
+      - name: Windows PowerShell 5.1 syntax
+        shell: powershell
+        run: |
+          $files = 'install.ps1', 'setup\windows\setup.ps1', 'setup\windows\install.ps1', 'setup\windows\github-ssh.ps1'
+          foreach ($file in $files) {
+              $errors = $null
+              [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $file), [ref]$null, [ref]$errors) | Out-Null
+              if ($errors) { Write-Host "$file"; $errors; exit 1 }
+          }
+
+      - name: Skill links (Windows PowerShell 5.1)
+        shell: powershell
+        run: .\.github\scripts\test-install.ps1
+
+      - name: Skill links (PowerShell 7)
+        shell: pwsh
+        run: .\.github\scripts\test-install.ps1

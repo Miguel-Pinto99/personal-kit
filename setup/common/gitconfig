@@ -1,0 +1,11 @@
+# Change the email before using. Ask Miguel which one it is.
+[user]
+	name = Miguel-Pinto99
+	email = FILL_IN_PERSONAL_EMAIL
+# Only works after the new SSH key is on GitHub.
+[url "git@github.com:"]
+	insteadOf = https://github.com/
+[branch]
+	autoSetupMerge = simple
+[push]
+	autoSetupRemote = true

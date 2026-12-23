@@ -1,0 +1,18 @@
+{
+    "editor.fontFamily": "FiraCode Nerd Font",
+    "github.copilot.nextEditSuggestions.enabled": true,
+    "files.autoSave": "afterDelay",
+    "explorer.confirmDelete": false,
+    "[sql]": {
+        "editor.defaultFormatter": "adpyke.vscode-sql-formatter"
+    },
+    "git.enableSmartCommit": true,
+    "git.confirmSync": false,
+    "git.replaceTagsWhenPull": true,
+    "githubPullRequests.pullBranch": "never",
+    "claudeCode.preferredLocation": "panel",
+    "workbench.colorTheme": "Dark Modern",
+    "terminal.integrated.mouseWheelScrollSensitivity": 3,
+    "terminal.integrated.gpuAcceleration": "off",
+    "claudeCode.hideOnboarding": true
+}

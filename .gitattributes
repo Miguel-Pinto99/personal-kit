@@ -1,0 +1,6 @@
+* text=auto
+*.sh text eol=lf
+# Read by zsh and shell loops on the Mac, where Windows line endings break them.
+setup/mac/zshrc text eol=lf
+*.zsh text eol=lf
+setup/common/vscode-extensions.txt text eol=lf
