@@ -34,8 +34,13 @@ jobs:
           $found | Format-Table ScriptName, Line, RuleName, Message -Wrap
           if ($found) { exit 1 }
 
+      - uses: astral-sh/setup-uv@v10.4.2
+
       - name: Data files, skills, links and commit guard
-        run: python3 .github/scripts/validate.py
+        run: |
+          uvx ruff check tests
+          uvx ruff format --check tests
+          uvx pytest -q tests
 
       - name: Skill links (Mac and Linux)
         run: bash .github/scripts/test-install.sh
