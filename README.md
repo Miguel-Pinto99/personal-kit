@@ -2,7 +2,7 @@
 
 My computer setup and Claude Code skills, for Windows and Mac.
 
-[![CI](https://github.com/Miguel-Pinto99/personal-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/Miguel-Pinto99/personal-kit/actions/workflows/ci.yml)
+[![CI](https://github.com/dr-pintas/personal-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/dr-pintas/personal-kit/actions/workflows/ci.yml)
 [![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?logo=gnometerminal&logoColor=white)](setup/windows/WINDOWS.md)
 [![Zsh](https://img.shields.io/badge/Zsh-F15A24?logo=zsh&logoColor=white)](setup/mac/MAC.md)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-skills-D97757?logo=claude&logoColor=white)](skills)
@@ -10,7 +10,7 @@ My computer setup and Claude Code skills, for Windows and Mac.
 ## Quick start
 
 ```
-gh repo clone Miguel-Pinto99/personal-kit "$HOME/repos/personal-kit"
+gh repo clone dr-pintas/personal-kit "$HOME/repos/personal-kit"
 ```
 
 - **Skills:** run `install.ps1` (Windows) or `install.sh` (Mac, Linux). It links `skills/` to Claude, so keep this folder in place. An older copy with the same name is moved to a backup folder.
