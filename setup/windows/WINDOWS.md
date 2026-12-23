@@ -24,7 +24,7 @@ It is long. Stay at the computer to accept the permission windows. It runs these
 |---|---|
 | Fonts | The 4 MesloLGS NF and 6 FiraCode files are installed and registered |
 | PowerShell profile and theme | A new PowerShell has `gacp` and `gaamendp` |
-| Windows Terminal | MesloLGS NF font; Command Prompt is the default; the PowerShell 7 profile exists |
+| Windows Terminal | MesloLGS NF font; Command Prompt is the default; the PowerShell 7 profile exists; Ctrl+A selects all |
 | Window shortcuts | The AutoHotkey file is in the Startup folder and is running |
 | Claude rules and skills | Every file is there. Files that differ from the kit are listed and kept |
 | Claude settings | The confirmation appears for commit, push and creating or merging PRs, with and without `jq`, and not for `git status`; `rtk` rewrites a command |
