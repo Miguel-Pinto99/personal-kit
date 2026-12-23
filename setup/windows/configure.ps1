@@ -131,11 +131,15 @@ Invoke-Step 'Windows Terminal' {
         }
     }
     $data.defaultProfile = $cmdGuid
+    $otherKeys = @($data.keybindings | Where-Object { $_ -and @($_.keys) -notcontains 'ctrl+a' })
+    $data.keybindings = @([ordered]@{ id = 'Terminal.SelectAll'; keys = 'ctrl+a' }) + $otherKeys
     Save-Json $terminal $data
 } {
     $data = Read-Json $terminal
     if ($data.profiles.defaults.font.face -ne 'MesloLGS NF') { 'the font is not MesloLGS NF' }
     if ($data.defaultProfile -ne $cmdGuid) { 'Command Prompt is not the default' }
+    $selectAll = $data.keybindings | Where-Object { $_.id -eq 'Terminal.SelectAll' -and @($_.keys) -contains 'ctrl+a' }
+    if (-not $selectAll) { 'Ctrl+A does not select all' }
     $entry = $data.profiles.list | Where-Object { $_.guid -eq $pwshGuid }
     if (-not $entry) { 'there is no PowerShell 7 profile' }
     elseif ($entry.commandline -and -not (Get-Command ([Environment]::ExpandEnvironmentVariables($entry.commandline)) -ErrorAction SilentlyContinue)) {
