@@ -31,7 +31,7 @@ It is long. Stay at the computer to accept the permission windows. It runs these
 | VS Code | Extensions, shortcuts, font, theme and SQL formatter |
 | Git | `push.autoSetupRemote`, name and email |
 
-- On a new computer it stops at Git, because the name and email are missing. Ask Miguel for the personal email and run the two commands it shows. The GitHub user is `Miguel-Pinto99`.
+- On a new computer it stops at Git, because the name and email are missing. Ask Miguel for the personal email and run the two commands it shows. The GitHub user is `dr-pintas`.
 - Before the SSH key: sign in to Bitwarden and create the passphrase there. Nothing shows while typing it. The passphrase is asked for at each use of the key.
 - The GitHub code is already copied: paste it in the browser and approve.
 
