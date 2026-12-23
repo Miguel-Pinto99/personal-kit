@@ -76,7 +76,7 @@ For the Claude reading this: follow the steps in order. Speak European Portugues
 
 ### B. Skills
 - Windows, still to do: the check and the tables below.
-- Repositories live in `~/repos`. Clone `Miguel-Pinto99/personal-kit` to `~/repos/personal-kit` and run `install.ps1` (Windows) or `install.sh` (Mac). It links the skills into `~/.claude/skills/`.
+- Repositories live in `~/repos`. Clone `dr-pintas/personal-kit` to `~/repos/personal-kit` and run `install.ps1` (Windows) or `install.sh` (Mac). It links the skills into `~/.claude/skills/`.
 - Check: in a new Claude, `/caveman` exists. It only works when Miguel asks for it.
 - The skills `work-ticket-guideline`, `write-code-guideline`, `create-migration-guideline` and `manage-jira-ticket-guideline` carry nothing from any company. Before the first ticket, fill in with Miguel:
   - the domains table in `work-ticket-guideline/SKILL.md`, section 2 (template: `work-ticket-guideline/references/domains/EXAMPLE.md`);
