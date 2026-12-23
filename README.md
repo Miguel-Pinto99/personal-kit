@@ -37,8 +37,8 @@ gh repo clone Miguel-Pinto99/personal-kit ~/repos/personal-kit
 | `setup/mac/` | Guide, Brewfile and settings for a new Mac |
 | `setup/common/` | Terminal font, Git and VS Code settings |
 
-## CI
+## Tests and CI
 
-Every pull request checks the shell and PowerShell scripts, the settings files, the skills, the links between documents and the commit hook. It also runs both install scripts, twice each, on a throwaway folder.
+Run `uvx pytest` for the tests. Every pull request runs them and checks the shell and PowerShell scripts, the settings files, the skills, the links between documents and the commit hook. It also runs both install scripts, twice each, on a throwaway folder.
 
 No passwords or personal data here.
