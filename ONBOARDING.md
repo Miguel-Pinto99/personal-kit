@@ -86,7 +86,7 @@ For the Claude reading this: follow the steps in order. Speak European Portugues
   - the Jira and Confluence connector (Atlassian), or the one for whatever tools the new job uses.
 
 ### C. Context
-- Personal notes and scheduled tasks are not here: they are in a separate private repo.
+- Personal notes and scheduled tasks are not in this repo.
 
 ### D. Files
 - Nothing to copy: personal documents are not in this repo.

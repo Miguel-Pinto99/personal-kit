@@ -10,7 +10,7 @@ My computer setup and Claude Code skills, for Windows and Mac.
 ## Quick start
 
 ```
-gh repo clone Miguel-Pinto99/personal-kit ~/repos/personal-kit
+gh repo clone Miguel-Pinto99/personal-kit "$HOME/repos/personal-kit"
 ```
 
 - **Skills:** run `install.ps1` (Windows) or `install.sh` (Mac, Linux). It links `skills/` to Claude, so keep this folder in place. An older copy with the same name is moved to a backup folder.
