@@ -115,7 +115,6 @@ Invoke-Step 'PowerShell profile and theme' {
 # --- Windows Terminal ---
 $terminal = Join-Path $env:LOCALAPPDATA 'Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json'
 $pwshGuid = '{574e775e-4f2a-5b96-ac1e-a2962a402336}'
-$cmdGuid = '{0caa0dad-35be-5f56-a8ff-afceeeaa6101}'
 $pwshPath = '%LOCALAPPDATA%\Microsoft\WindowsApps\pwsh.exe'
 Invoke-Step 'Windows Terminal' {
     if (-not (Test-Path $terminal)) { throw 'open Windows Terminal once, then run this again' }
@@ -130,14 +129,14 @@ Invoke-Step 'Windows Terminal' {
             guid = $pwshGuid; hidden = $false; name = 'PowerShell 7'; commandline = $pwshPath
         }
     }
-    $data.defaultProfile = $cmdGuid
+    $data.defaultProfile = $pwshGuid
     $otherKeys = @($data.keybindings | Where-Object { $_ -and @($_.keys) -notcontains 'ctrl+a' })
     $data.keybindings = @([ordered]@{ id = 'Terminal.SelectAll'; keys = 'ctrl+a' }) + $otherKeys
     Save-Json $terminal $data
 } {
     $data = Read-Json $terminal
     if ($data.profiles.defaults.font.face -ne 'MesloLGS NF') { 'the font is not MesloLGS NF' }
-    if ($data.defaultProfile -ne $cmdGuid) { 'Command Prompt is not the default' }
+    if ($data.defaultProfile -ne $pwshGuid) { 'PowerShell 7 is not the default' }
     $selectAll = $data.keybindings | Where-Object { $_.id -eq 'Terminal.SelectAll' -and @($_.keys) -contains 'ctrl+a' }
     if (-not $selectAll) { 'Ctrl+A does not select all' }
     $entry = $data.profiles.list | Where-Object { $_.guid -eq $pwshGuid }
