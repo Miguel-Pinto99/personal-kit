@@ -147,17 +147,22 @@ Invoke-Step 'Windows Terminal' {
     }
 }
 
-# --- Window shortcuts ---
-$shortcuts = Join-Path ([Environment]::GetFolderPath('Startup')) 'window-shortcuts.ahk'
-function Test-ShortcutsRunning {
-    [bool](Get-CimInstance Win32_Process -Filter "Name LIKE 'AutoHotkey%'" | Where-Object { $_.CommandLine -like '*window-shortcuts.ahk*' })
+# --- Window and Mac shortcuts ---
+$startup = [Environment]::GetFolderPath('Startup')
+$shortcutFiles = 'window-shortcuts.ahk', 'mac-shortcuts.ahk'
+function Test-ShortcutsRunning($file) {
+    [bool](Get-CimInstance Win32_Process -Filter "Name LIKE 'AutoHotkey%'" | Where-Object { $_.CommandLine -like "*$file*" })
 }
-Invoke-Step 'Window shortcuts' {
-    Copy-Missing "$PSScriptRoot\window-shortcuts.ahk" $shortcuts
-    if (-not (Test-ShortcutsRunning)) { Start-Process $shortcuts; Start-Sleep 3 }
+Invoke-Step 'Window and Mac shortcuts' {
+    foreach ($file in $shortcutFiles) {
+        Copy-Missing "$PSScriptRoot\$file" "$startup\$file"
+        if (-not (Test-ShortcutsRunning $file)) { Start-Process "$startup\$file"; Start-Sleep 3 }
+    }
 } {
-    Test-Copied "$PSScriptRoot\window-shortcuts.ahk" $shortcuts
-    if (-not (Test-ShortcutsRunning)) { 'the window shortcuts are not running' }
+    foreach ($file in $shortcutFiles) {
+        Test-Copied "$PSScriptRoot\$file" "$startup\$file"
+        if (-not (Test-ShortcutsRunning $file)) { "$file is not running" }
+    }
 }
 
 # --- Claude ---
