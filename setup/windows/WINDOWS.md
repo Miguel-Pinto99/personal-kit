@@ -68,6 +68,19 @@ Sign in: [FIRST-RUN](../common/FIRST-RUN.md).
 - Microsoft Store or website: Shazam.
 - Only with a confirmed license: DataGrip, PyCharm, IntelliJ, Microsoft Office.
 
+## Keep Windows and drivers up to date (Miguel)
+Do this now and then. No script here does it.
+
+Before a BIOS update: plug in the charger, save the BitLocker recovery key outside the computer ([account.microsoft.com/devices/recoverykey](https://account.microsoft.com/devices/recoverykey)) and let other installs finish.
+
+1. **Windows Update** (Settings → Windows Update): Windows, most drivers, and the BIOS when the computer maker publishes it there. Keyboard, mouse and camera normally use Microsoft drivers from here. The processor has no single driver: its fixes come through the BIOS and Windows.
+2. **The computer maker's app** (on ASUS: MyASUS → System Update): sound, chipset and touchpad.
+3. **NVIDIA App**, for an NVIDIA graphics card: choose the Studio driver (tested mostly with creative apps) or Game Ready (tuned for new games). Both work for either use. Restart afterwards.
+4. **Intel Driver & Support Assistant**, for Intel graphics. For the other drivers, prefer the versions from the computer maker.
+5. **Applications:** `winget upgrade` lists the updates and `winget upgrade --all` installs them. If winget says "Installer hash does not match", do not bypass it: wait, or get the installer from the maker's site and check its signature (right click the file → Properties → Digital Signatures).
+
+Do not use other apps that promise to update every driver.
+
 ## Shortcuts: Mac → Windows
 
 | Action | Mac | Windows |
