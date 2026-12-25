@@ -26,6 +26,7 @@ It is long. Stay at the computer to accept the permission windows. It runs these
 | PowerShell profile and theme | A new PowerShell has `gacp` and `gaamendp` |
 | Windows Terminal | MesloLGS NF font; Command Prompt is the default; the PowerShell 7 profile exists; Ctrl+A selects all |
 | Window and Mac shortcuts | The two AutoHotkey files are in the Startup folder and are running |
+| Touchpad gestures | Swipe with 3 fingers switches desktop, with 4 switches app; tap with 3 does nothing |
 | Claude rules and skills | Every file is there. Files that differ from the kit are listed and kept |
 | Claude settings | The confirmation appears for commit, push and creating or merging PRs, with and without `jq`, and not for `git status`; `rtk` rewrites a command |
 | VS Code | Extensions, shortcuts, font, theme and SQL formatter |
@@ -55,6 +56,7 @@ Sign in: [FIRST-RUN](../common/FIRST-RUN.md).
 
 - Window shortcuts (instead of Rectangle): `window-shortcuts.ahk` has the same keys as the Mac and opens at login. Use the left Ctrl and the left Alt. They do not work on windows opened as administrator. After changing the file, copy it to the Startup folder (Win+R, `shell:startup`) and open it.
 - Mac shortcuts: `mac-shortcuts.ahk` makes the left Alt work like Cmd: C, V, X, Z, A, S, F, T, W, Q (close) and left and right (start and end of the line). Search is on left Ctrl+Space, so VS Code no longer gets that key for suggestions. It opens at login and is updated the same way. Alt+left and Alt+right no longer go back and forward in the browser.
+- Touchpad: `configure.ps1` sets the gestures. If they do not change, open Settings → Bluetooth & devices → Touchpad and, for the 3 and 4 finger swipes, choose "Nothing" and then the right option again.
 - FancyZones (optional): PowerToys → FancyZones. Only for custom zones with the mouse.
 - Awake (instead of Amphetamine): PowerToys → Awake → turn on when needed.
 - Keyboard: Definições → Hora e idioma → Idioma e região → add "Português (Portugal)".
