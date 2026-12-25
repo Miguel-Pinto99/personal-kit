@@ -165,6 +165,18 @@ Invoke-Step 'Window and Mac shortcuts' {
     }
 }
 
+# --- Touchpad gestures ---
+$touchpad = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\PrecisionTouchPad'
+# Swipes: 1 switches apps, 2 switches desktops. Taps: 0 does nothing.
+$gestures = [ordered]@{ ThreeFingerSlideEnabled = 2; FourFingerSlideEnabled = 1; ThreeFingerTapEnabled = 0 }
+Invoke-Step 'Touchpad gestures' {
+    if (-not (Test-Path $touchpad)) { New-Item $touchpad -Force }
+    foreach ($name in $gestures.Keys) { New-ItemProperty $touchpad -Name $name -PropertyType DWord -Value $gestures[$name] -Force }
+} {
+    $data = Get-ItemProperty $touchpad -ErrorAction SilentlyContinue
+    foreach ($name in $gestures.Keys) { if ($data.$name -ne $gestures[$name]) { "$name is not $($gestures[$name])" } }
+}
+
 # --- Claude ---
 $claudeFiles = @([pscustomobject]@{ Source = "$kit\claude\CLAUDE.md"; Target = "$claude\CLAUDE.md" })
 $claudeFiles += Get-FilePairs "$kit\skills" "$claude\skills"
