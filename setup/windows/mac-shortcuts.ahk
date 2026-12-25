@@ -1,6 +1,6 @@
 #Requires AutoHotkey v2.0
 #SingleInstance Force
-; Mac shortcuts with left Alt as Cmd. Alt+Tab is already native in Windows.
+; Mac shortcuts with left Alt as Cmd. Search is on left Ctrl+Space. Alt+Tab is already native in Windows.
 ; The right Alt stays free because it types accents and symbols.
 
 ; In a terminal, Ctrl+C stops the running program, so copy and the others need Shift.
@@ -30,7 +30,7 @@ $<!v::Send(DllCall("IsClipboardFormatAvailable", "uint", 13) ? "^+v" : "!v")
 <!+Right::Send("+{End}")
 #HotIf
 
-<!Space::Send("#s")
+<^Space::Send("#s")
 <!q::CloseActive()
 
 ; Closing the desktop or the taskbar would open the shutdown dialog.

@@ -54,7 +54,7 @@ If `rtk` breaks commands, remove the block with `rtk hook claude` from `~/.claud
 Sign in: [FIRST-RUN](../common/FIRST-RUN.md).
 
 - Window shortcuts (instead of Rectangle): `window-shortcuts.ahk` has the same keys as the Mac and opens at login. Use the left Ctrl and the left Alt. They do not work on windows opened as administrator. After changing the file, copy it to the Startup folder (Win+R, `shell:startup`) and open it.
-- Mac shortcuts: `mac-shortcuts.ahk` makes the left Alt work like Cmd: C, V, X, Z, A, S, F, T, W, Q (close), left and right (start and end of the line) and Space (search). It opens at login and is updated the same way. Alt+left and Alt+right no longer go back and forward in the browser.
+- Mac shortcuts: `mac-shortcuts.ahk` makes the left Alt work like Cmd: C, V, X, Z, A, S, F, T, W, Q (close) and left and right (start and end of the line). Search is on left Ctrl+Space, so VS Code no longer gets that key for suggestions. It opens at login and is updated the same way. Alt+left and Alt+right no longer go back and forward in the browser.
 - FancyZones (optional): PowerToys → FancyZones. Only for custom zones with the mouse.
 - Awake (instead of Amphetamine): PowerToys → Awake → turn on when needed.
 - Keyboard: Definições → Hora e idioma → Idioma e região → add "Português (Portugal)".
