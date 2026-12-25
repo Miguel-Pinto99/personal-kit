@@ -25,7 +25,7 @@ For the Claude reading this: follow the steps in order. Speak European Portugues
   - Claude `settings.json`: Opus model, dark theme, automatic mode, `rtk`, and the confirmation before `git commit`, `git push` and creating or merging PRs (on Windows this also needs `CLAUDE_CODE_USE_POWERSHELL_TOOL=0`).
   - VS Code `settings.json`: FiraCode font, dark theme and SQL formatter.
   - `~/.gitconfig`: `push.autoSetupRemote = true`. Keep the name and email that are there.
-  - Windows Terminal `settings.json`: MesloLGS NF font, Command Prompt as the default profile, a PowerShell 7 profile and Ctrl+A to select all.
+  - Windows Terminal `settings.json`: MesloLGS NF font, PowerShell 7 as the default profile and Ctrl+A to select all.
 - Make a copy first: `file.bak-YYYYMMDD`.
 - Merge settings instead of replacing the whole file, when it already has content.
 - Do not type passwords. Logins, licenses and permissions are done by Miguel.

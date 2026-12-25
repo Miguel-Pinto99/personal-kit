@@ -24,7 +24,7 @@ It is long. Stay at the computer to accept the permission windows. It runs these
 |---|---|
 | Fonts | The 4 MesloLGS NF and 6 FiraCode files are installed and registered |
 | PowerShell profile and theme | A new PowerShell has `gacp` and `gaamendp` |
-| Windows Terminal | MesloLGS NF font; Command Prompt is the default; the PowerShell 7 profile exists; Ctrl+A selects all |
+| Windows Terminal | MesloLGS NF font; PowerShell 7 is the default, because Oh My Posh is only set up there; Ctrl+A selects all |
 | Window and Mac shortcuts | The two AutoHotkey files are in the Startup folder and are running |
 | Touchpad gestures | Swipe with 3 fingers switches desktop, with 4 switches app; tap with 3 does nothing |
 | Claude rules and skills | Every file is there. Files that differ from the kit are listed and kept |
